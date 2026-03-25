@@ -1,0 +1,19 @@
+# Threshold CKKS — BUGGY (insufficient smudging noise)
+#
+# Smudging noise sigma = 3.2 (standard CKKS noise).
+# The partial share p_j = s_j * ct[1] + small_noise is not masked,
+# allowing an adversary to recover s_j over multiple trials.
+# MPCGuard should detect leakage: real accuracy >> ideal accuracy.
+real_program: ["python", "./test_threshold_ckks.py", "--buggy"]
+ideal_program: F_threshold_ckks_decrypt
+party_number: 3
+corrupted_party:
+  - 0
+victim_party: 1
+protocol_execution_times: 500
+accuracy_verify_gap: 0.1
+use_model: MPCNN
+run_mode: Detect
+bug_file: found_bugs/threshold_ckks_buggy
+real_view_data_dir: real_view_data/threshold_ckks_buggy/
+epochs: 200

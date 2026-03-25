@@ -1,0 +1,19 @@
+# Threshold CKKS — SECURE (proper smudging noise / noise flooding)
+#
+# Smudging noise sigma = Q/4 (dominates the partial share entirely).
+# Partial share p_j = s_j * ct[1] + large_noise is statistically close
+# to uniform, so s_j is hidden.
+# MPCGuard should NOT detect leakage: real accuracy ≈ ideal accuracy.
+real_program: ["python", "./test_threshold_ckks.py"]
+ideal_program: F_threshold_ckks_decrypt
+party_number: 3
+corrupted_party:
+  - 0
+victim_party: 1
+protocol_execution_times: 500
+accuracy_verify_gap: 0.1
+use_model: MPCNN
+run_mode: Detect
+bug_file: found_bugs/threshold_ckks_secure
+real_view_data_dir: real_view_data/threshold_ckks_secure/
+epochs: 200
